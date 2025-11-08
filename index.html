@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yatırım Proje Takip — DS v4.0</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --accent-color: #4895ef;
+      --success-color: #4cc9f0;
+      --warning-color: #f8961e;
+      --danger-color: #f94144;
+      --text-dark: #212529;
+      --text-muted: #6c757d;
+      --text-light: #f8f9fa;
+      --bg-light: #f8f9fa;
+      --bg-card: #ffffff;
+      --bg-sidebar: #ffffff;
+      --border-color: #e9ecef;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.1);
+      --heading-color: #212529;
+      --subheading-color: #495057;
+      --body-color: #212529;
+    }
+
+    [data-theme="dark"] {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --accent-color: #4895ef;
+      --success-color: #4cc9f0;
+      --warning-color: #f8961e;
+      --danger-color: #f94144;
+      --text-dark: #f8f9fa;
+      --text-muted: #adb5bd;
+      --text-light: #f8f9fa;
+      --bg-light: #121212;
+      --bg-card: #1e1e1e;
+      --bg-sidebar: #1a1a1a;
+      --border-color: #343a40;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.3);
+      --heading-color: #f8f9fa;
+      --subheading-color: #e9ecef;
+      --body-color: #f8f9fa;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--body-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: all 0.3s ease;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--heading-color);
+    }
+
+    .card-title, .card-header {
+      color: var(--heading-color);
+    }
+
+    .text-subheading {
+      color: var(--subheading-color);
+    }
+
+    [data-theme="dark"] .form-control,
+    [data-theme="dark"] .form-select {
+      color: var(--body-color);
+      background-color: #2d3748;
+      border-color: #4a5568;
+    }
+    
+    [data-theme="dark"] .form-control::placeholder {
+      color: #a0aec0;
+    }
+
+    [data-theme="dark"] .text-secondary {
+      color: #adb5bd !important;
+    }
+
+    [data-theme="dark"] .text-muted {
+      color: #9ca3af !important;
+    }
+
+    .sidebar {
+      background: var(--bg-sidebar);
+      color: var(--text-dark);
+      padding: 1rem;
+      min-height: 100vh;
+      box-shadow: var(--shadow);
+      position: fixed;
+      width: 280px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .sidebar-brand {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-brand:hover {
+      background-color: rgba(67, 97, 238, 0.05);
+    }
+
+    .sidebar-brand h3 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+    }
+
+    .sidebar-brand .version {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .logo-area {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.03);
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logo-area:hover {
+      background: rgba(67, 97, 238, 0.1);
+    }
+
+    .logo-area img {
+      max-width: 100%;
+      max-height: 50px;
+      border-radius: 6px;
+    }
+
+    .logo-placeholder {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .nav-link {
+      color: var(--text-dark);
+      padding: 0.8rem 1rem;
+      margin: 0.2rem 0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .nav-link i {
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      background: rgba(67, 97, 238, 0.1);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      color: white;
+    }
+
+    .user-details {
+      flex: 1;
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .db-info {
+      background: rgba(0, 0, 0, 0.05);
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    /* YENİ: Tema ve Dil Seçici Stilleri */
+    .theme-language-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .theme-selector, .language-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .theme-selector:hover, .language-selector:hover {
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow);
+    }
+
+    .theme-toggle, .language-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 500;
+    }
+
+    .theme-icon, .language-icon {
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--border-color);
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .toggle-slider {
+      background-color: var(--primary-color);
+    }
+
+    input:checked + .toggle-slider:before {
+      transform: translateX(26px);
+    }
+
+    .main {
+      margin-left: 280px;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      color: var(--body-color);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .kpi-modern {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      color: var(--body-color);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .kpi-icon {
+      font-size: 2.5rem;
+      margin-right: 1rem;
+      color: var(--primary-color);
+    }
+
+    .kpi-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .kpi-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .table {
+      color: var(--body-color);
+    }
+
+    .table th {
+      border-top: none;
+      font-weight: 600;
+      color: var(--heading-color);
+      background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+
+    .search-highlight { background-color: yellow; color: black; }
+    
+    .backup-item { border-left: 4px solid var(--success-color); }
+    .backup-warning { border-left: 4px solid var(--warning-color); }
+    .backup-danger { border-left: 4px solid var(--danger-color); }
+    
+    .dashboard-controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .folder-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .folder-modal-content {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .form-control, .form-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--body-color);
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+    }
+
+    .folder-path {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+    
+    .folder-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .status-badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    
+    .status-success {
+      background: var(--success-color);
+      color: white;
+    }
+    
+    .status-warning {
+      background: var(--warning-color);
+      color: white;
+    }
+    
+    .status-danger {
+      background: var(--danger-color);
+      color: white;
+    }
+
+    .hierarchy-selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .hierarchy-selector {
+      margin-bottom: 1rem;
+    }
+
+    .progress {
+      background-color: rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      height: 8px;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, var(--success-color), var(--primary-color));
+      border-radius: 8px;
+    }
+
+    .badge {
+      font-size: 0.75em;
+      padding: 0.35em 0.65em;
+    }
+
+    .btn {
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    .btn-outline-primary {
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .nav-tabs .nav-link {
+      color: var(--text-muted);
+      border: none;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .nav-tabs .nav-link.active {
+      color: var(--primary-color);
+      background-color: var(--bg-card);
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .tab-content {
+      padding: 1rem 0;
+    }
+
+    .input-group-text {
+      background-color: var(--bg-light);
+      border-color: var(--border-color);
+      color: var(--text-muted);
+    }
+
+    /* YENİ: Ayarlar Sayfası Düzenlemeleri */
+    .settings-centralized {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .definition-table {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .definition-table th {
+      background: rgba(0, 0, 0, 0.03);
+      font-weight: 600;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    /* Takvim stilleri */
+    .calendar-container {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+    }
+
+    .calendar-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .calendar-row {
+      display: grid;
+      grid-template-columns: 60px repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .calendar-cell {
+      padding: 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .week-header, .day-header {
+      background: var(--primary-color);
+      color: white;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .week-number {
+      background: var(--accent-color);
+      color: white;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .day-cell {
+      min-height: 80px;
+      background: var(--bg-card);
+      cursor: pointer;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .day-cell:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .day-number {
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 1.1em;
+      color: var(--heading-color);
+    }
+
+    .day-cell:hover .day-number {
+      color: white;
+    }
+
+    .day-todos {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .calendar-todo {
+      font-size: 0.7rem;
+      padding: 2px 4px;
+      border-radius: 2px;
+      color: white;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .calendar-todo.low { background: var(--success-color); }
+    .calendar-todo.medium { background: var(--warning-color); }
+    .calendar-todo.high { background: var(--danger-color); }
+
+    .has-todos { border: 2px solid var(--primary-color); }
+
+    /* Todo stilleri */
+    .todo-item { transition: all 0.3s ease; }
+    .todo-item:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .border-low { border-left: 4px solid var(--success-color); }
+    .border-medium { border-left: 4px solid var(--warning-color); }
+    .border-high { border-left: 4px solid var(--danger-color); }
+
+    /* Risk Matrix stilleri */
+    .risk-low { background-color: #d4edda; color: #155724; }
+    .risk-medium { background-color: #fff3cd; color: #856404; }
+    .risk-high { background-color: #f8d7da; color: #721c24; }
+    .risk-cell:hover { transform: scale(1.1); z-index: 1; }
+
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 80px;
+      }
+      .sidebar .nav-text, .sidebar-brand h3, .user-details, .db-info, .logo-area {
+        display: none;
+      }
+      .main {
+        margin-left: 80px;
+      }
+      .kpi-modern {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+      .theme-language-container .toggle-label {
+        display: none;
+      }
+      .calendar-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        margin-left: 0;
+        padding: 1rem;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      .settings-centralized {
+        max-width: 100%;
+      }
+      .hierarchy-selectors {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+<!-- Klasör Seçim Modalı - TAM KOD -->
+<div id="folderSelectionModal" class="folder-modal">
+    <div class="folder-modal-content">
+        <h4 class="mb-4"><i class="bi bi-folder me-2"></i>Klasör İzinleri Gerekli</h4>
+        <p class="text-subheading mb-4">Uygulamayı kullanmaya başlamak için aşağıdaki klasör izinlerini vermeniz gerekiyor:</p>
+        
+        <!-- Veri Yönetimi Bölümü - YENİ EKLENDİ -->
+        <div class="mb-4" id="dataManagementSection">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h6 class="mb-1">Veri Yönetimi</h6>
+                    <small class="text-muted">Mevcut verileri yükleyin veya yeni oluşturun</small>
+                </div>
+            </div>
+            <div class="btn-group w-100">
+                <button class="btn btn-outline-success" id="btnCheckExistingData">
+                    <i class="bi bi-search"></i> Veri Kontrol Et
+                </button>
+                <button class="btn btn-outline-primary" id="btnImportData">
+                    <i class="bi bi-download"></i> Veri Yükle
+                </button>
+                <button class="btn btn-outline-warning" id="btnExportData">
+                    <i class="bi bi-upload"></i> Veri Kaydet
+                </button>
+            </div>
+            <div id="dataStatus" class="mt-2 small text-muted">
+                <i class="bi bi-clock"></i> Kontrol ediliyor...
+            </div>
+        </div>
+
+        <!-- Veri Deposu Klasörü -->
+        <div class="mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h6 class="mb-1">Veri Deposu Klasörü</h6>
+                    <small class="text-muted">Uygulama verilerinizin saklanacağı klasör</small>
+                </div>
+                <!-- SEÇ BUTONU BURADA -->
+                <button class="btn btn-outline-primary" id="btnSelectDataFolder">
+                    <i class="bi bi-folder-plus"></i> Seç
+                </button>
+            </div>
+            <div class="folder-path" id="dataFolderPath">Henüz seçilmedi</div>
+            <div class="folder-status">
+                <span id="dataFolderStatus" class="status-badge status-warning">Bekleniyor</span>
+            </div>
+        </div>
+
+        <!-- Proje Klasörü -->
+        <div class="mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h6 class="mb-1">Proje Klasörü</h6>
+                    <small class="text-muted">Proje dosyalarınızın saklanacağı ana klasör</small>
+                </div>
+                <!-- SEÇ BUTONU BURADA -->
+                <button class="btn btn-outline-primary" id="btnSelectProjectFolder">
+                    <i class="bi bi-folder-plus"></i> Seç
+                </button>
+            </div>
+            <div class="folder-path" id="projectFolderPath">Henüz seçilmedi</div>
+            <div class="folder-status">
+                <span id="projectFolderStatus" class="status-badge status-warning">Bekleniyor</span>
+            </div>
+        </div>
+
+        <!-- Backup Yükleme Butonu -->
+        <div class="mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h6 class="mb-1">Backup Yükle</h6>
+                    <small class="text-muted">Önceden oluşturulmuş backup dosyasını yükleyin</small>
+                </div>
+                <button class="btn btn-outline-success" id="btnLoadBackup">
+                    <i class="bi bi-cloud-arrow-up"></i> Backup Yükle
+                </button>
+            </div>
+            <div class="folder-path" id="backupFilePath">Henüz dosya seçilmedi</div>
+            <div class="folder-status">
+                <span id="backupFileStatus" class="status-badge status-warning">Bekleniyor</span>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <small>
+                <i class="bi bi-info-circle"></i> Bu klasörler tarayıcınızda hatırlanacak ve bir daha seçmeniz gerekmeyecek.
+                Verileriniz sadece bu klasörlerde saklanacak, buluta gönderilmeyecek.
+            </small>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <button class="btn btn-secondary" id="btnCancelFolderSelection">İptal</button>
+            <button class="btn btn-primary" id="btnConfirmFolderSelection" disabled>Devam Et</button>
+        </div>
+    </div>
+</div>
+
+  <aside class="sidebar">
+    <!-- Modern Sidebar Brand -->
+    <div class="sidebar-brand" id="sidebarLogoUpload">
+      <h3>ProjeTakip</h3>
+      <div class="version">v4.0</div>
+      <div class="logo-area" id="logoArea">
+        <div class="logo-placeholder" id="logoPlaceholder">Logo yüklemek için tıklayın</div>
+        <img id="sidebarLogo" class="hidden" style="max-width: 100%; max-height: 50px;">
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <a class="nav-link active" href="#" data-route="dashboard">
+      <i class="bi bi-speedometer2"></i>
+      <span class="nav-text">Dashboard</span>
+    </a>
+    <a class="nav-link" href="#" data-route="projeler">
+      <i class="bi bi-folder"></i>
+      <span class="nav-text">Projeler</span>
+    </a>
+    <a class="nav-link" href="#" data-route="yeni">
+      <i class="bi bi-plus-circle"></i>
+      <span class="nav-text">Yeni Proje</span>
+    </a>
+    <a class="nav-link" href="#" data-route="takvim">
+      <i class="bi bi-calendar"></i>
+      <span class="nav-text">Takvim</span>
+    </a>
+    <a class="nav-link" href="#" data-route="rehber">
+      <i class="bi bi-journal"></i>
+      <span class="nav-text">Rehber</span>
+    </a>
+    <a class="nav-link" href="#" data-route="yedekleme">
+      <i class="bi bi-cloud-arrow-down"></i>
+      <span class="nav-text">Yedekleme</span>
+    </a>
+    <a class="nav-link" href="#" data-route="ayarlar">
+      <i class="bi bi-gear"></i>
+      <span class="nav-text">Ayarlar</span>
+    </a>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <!-- YENİ: Tema ve Dil Seçici -->
+      <div class="theme-language-container">
+        <!-- Tema Seçici -->
+        <div class="theme-selector">
+          <div class="theme-toggle">
+            <span class="theme-icon">🌙</span>
+            <span class="toggle-label">Tema</span>
+            <span class="theme-icon">🌞</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <!-- Dil Seçici -->
+        <div class="language-selector">
+          <div class="language-toggle">
+            <span class="language-icon">🇹🇷</span>
+            <span class="toggle-label">Dil</span>
+            <span class="language-icon">🇺🇸</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="languageToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- DB Info -->
+      <div class="db-info">
+        <div><strong>Backup:</strong> <span id="uiDataLoc">(seçilmedi)</span></div>
+        <div><strong>Dosya yolu:</strong> <span id="uiProjRoot">(seçilmedi)</span></div>
+      </div>
+
+      <!-- User Info -->
+      <div class="user-info">
+        <div class="user-avatar">
+          <i class="bi bi-person-circle"></i>
+        </div>
+        <div class="user-details">
+          <div class="user-name" id="uiUser">(oturum yok)</div>
+        </div>
+        <div class="user-actions">
+          <button class="btn btn-sm btn-outline-secondary" id="btnLock" title="Kilitle">
+            <i class="bi bi-lock"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- Login Page -->
+    <section id="page-login" class="page">
+      <div class="card p-4 login-wrap narrow" style="margin-top:10vh; max-width: 400px; margin-left: auto; margin-right: auto;">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div class="fs-4 fw-bold text-primary"><i class="bi bi-boxes me-2"></i>Yatırım Proje Takip</div>
+          <span class="text-muted small">v4.0</span>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Kullanıcı Adı</label>
+          <input id="loginUser" class="form-control" placeholder="admin">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">PIN</label>
+          <input id="loginPin" type="password" class="form-control" placeholder="admin" maxlength="12">
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+          <label class="form-check-label" for="rememberMe">Beni hatırla</label>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="small text-muted" id="loginMsg"></div>
+          <div class="btn-group">
+            <button class="btn btn-secondary" id="btnCancel">İptal</button>
+            <button class="btn btn-primary" id="btnLogin">Giriş</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="page-dashboard" class="page">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-speedometer2 me-2"></i>Dashboard</h2>
+        <div class="btn-group">
+          <button class="btn btn-outline-secondary" id="btnDashRefresh"><i class="bi bi-arrow-clockwise"></i></button>
+          <button class="btn btn-outline-primary" onclick="exportToPDF()"><i class="bi bi-file-pdf"></i> PDF</button>
+          <button class="btn btn-outline-success" onclick="exportToExcel()"><i class="bi bi-file-excel"></i> Excel</button>
+        </div>
+      </div>
+
+      <!-- Dashboard Controls -->
+      <div class="dashboard-controls">
+        <select id="dashboardLayout" class="form-select" style="width: auto;">
+          <option value="1">1 Sütun</option>
+          <option value="2">2 Sütun</option>
+          <option value="3" selected>3 Sütun</option>
+          <option value="4">4 Sütun</option>
+        </select>
+        <input type="text" id="smartSearch" class="form-control" placeholder="Akıllı ara...">
+      </div>
+
+      <!-- Filters -->
+      <div class="card p-3 mb-4">
+        <div class="row g-2">
+          <div class="col-md-3">
+            <label class="form-label">Durum</label>
+            <select id="dashStatus" class="form-select"><option value="">Hepsi</option></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Metin Ara</label>
+            <input id="dashText" class="form-control" placeholder="Ad/açıklama/etiket...">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Yıl</label>
+            <select id="dashYear" class="form-select"></select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Ay</label>
+            <select id="dashMonth" class="form-select">
+              <option value="">Hepsi</option>
+              <option value="1">Ocak</option>
+              <option value="2">Şubat</option>
+              <option value="3">Mart</option>
+              <option value="4">Nisan</option>
+              <option value="5">Mayıs</option>
+              <option value="6">Haziran</option>
+              <option value="7">Temmuz</option>
+              <option value="8">Ağustos</option>
+              <option value="9">Eylül</option>
+              <option value="10">Ekim</option>
+              <option value="11">Kasım</option>
+              <option value="12">Aralık</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modern KPI Cards -->
+      <div class="kpi-modern mb-4">
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="bi bi-folder"></i></div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiTotal">0</div>
+            <div class="kpi-label">Toplam Proje</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="bi bi-play-circle"></i></div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiActive">0</div>
+            <div class="kpi-label">Devam Ediyor</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="bi bi-check-circle"></i></div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiDone">0</div>
+            <div class="kpi-label">Tamamlandı</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="bi bi-graph-up"></i></div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiProgress">0%</div>
+            <div class="kpi-label">Ort. İlerleme</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="bi bi-currency-dollar"></i></div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiBudget">0</div>
+            <div class="kpi-label">Toplam Bütçe</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="bi bi-cash-coin"></i></div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiActualBudget">0</div>
+            <div class="kpi-label">Gerçekleşen Bütçe</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon"><i class="bi bi-percent"></i></div>
+          <div class="kpi-content">
+            <div class="kpi-value" id="kpiBudgetRatio">0%</div>
+            <div class="kpi-label">Bütçe Oranı</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts and Gantt -->
+      <div class="row g-3 mb-3">
+        <div class="col-lg-6">
+          <div class="card p-3 h-100">
+            <h6 class="mb-2">Aylık Tahmini Bütçe Toplamları</h6>
+            <canvas id="chBudget"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-3 h-100">
+            <h6 class="mb-2">Durum Dağılımı</h6>
+            <canvas id="chStatus"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="mb-0">Proje Zaman Çizelgesi</h6>
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-secondary" id="ganttZoomOut">-</button>
+                <button class="btn btn-outline-primary disabled" id="ganttZoomLevel">1 Ay</button>
+                <button class="btn btn-outline-secondary" id="ganttZoomIn">+</button>
+              </div>
+            </div>
+            <div class="gantt-container">
+              <div class="gantt-chart" id="ganttChart"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <div id="hierarchyStats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Page -->
+    <section id="page-projeler" class="page">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-folder me-2"></i>Projeler</h2>
+        <div class="btn-group">
+          <button class="btn btn-primary" data-route="yeni"><i class="bi bi-plus-circle me-1"></i> Yeni</button>
+          <button class="btn btn-outline-secondary" id="btnRefresh"><i class="bi bi-arrow-clockwise"></i></button>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <strong>Proje Listesi</strong> 
+          <span class="text-muted" id="uiCount"></span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0" id="projectsTable">
+            <thead>
+              <tr>
+                <th class="filter-header" data-col="id" style="width: 160px;">ID</th>
+                <th class="filter-header expandable project-name-column" data-col="name">Ad</th>
+                <th class="filter-header" data-col="location">Lokasyon</th>
+                <th class="filter-header" data-col="department">Departman</th>
+                <th class="filter-header" data-col="region">Bölge</th>
+                <th class="filter-header" data-col="tag">Etiket</th>
+                <th class="filter-header" data-col="status">Durum</th>
+                <th class="filter-header" data-col="startDate">Başlangıç</th>
+                <th class="filter-header" data-col="endDate">Bitiş</th>
+                <th class="filter-header" data-col="progress">%</th>
+                <th class="text-end">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="tblProjects"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Project Page -->
+    <section id="page-yeni" class="page">
+      <h2 class="mb-4"><i class="bi bi-plus-circle me-2"></i>Yeni Proje</h2>
+      <div class="card p-4 narrow" style="max-width: 800px;">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Proje Adı *</label>
+            <input id="fName" class="form-control" placeholder="Proje adını girin">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Proje Açıklaması</label>
+            <textarea id="fDesc" class="form-control" rows="3"></textarea>
+          </div>
+          <div class="col-12"><hr></div>
+          <div class="col-12"><strong class="text-subheading">Hiyerarşik Tanımlar</strong></div>
+          
+          <div class="hierarchy-selectors">
+            <div class="hierarchy-selector">
+              <label class="form-label" id="level1Label">Seviye 1</label>
+              <select id="selL1" class="form-select"></select>
+            </div>
+            <div class="hierarchy-selector">
+              <label class="form-label" id="level2Label">Seviye 2</label>
+              <select id="selL2" class="form-select" disabled></select>
+            </div>
+            <div class="hierarchy-selector">
+              <label class="form-label" id="level3Label">Seviye 3</label>
+              <select id="selL3" class="form-select" disabled></select>
+            </div>
+            <div class="hierarchy-selector">
+              <label class="form-label" id="level4Label">Seviye 4</label>
+              <select id="selL4" class="form-select" disabled></select>
+            </div>
+          </div>
+
+          <div class="col-12"><hr></div>
+          <div class="col-md-4">
+            <label class="form-label">Durum</label>
+            <select id="selStatus" class="form-select"></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Tahmini Bütçe</label>
+            <input id="fBudget" inputmode="numeric" class="form-control" placeholder="0">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Para Birimi</label>
+            <select id="fCurr" class="form-select"></select>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between gap-2 mt-4">
+          <div class="text-muted small" id="newMsg"></div>
+          <div>
+            <button class="btn btn-secondary" data-route="projeler">İptal</button>
+            <button class="btn btn-primary" id="btnCreate">Oluştur</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Detail Page -->
+    <section id="page-detay" class="page">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-folder2-open me-2"></i><span id="uiDetayTitle">Proje</span></h2>
+        <div class="btn-group">
+          <button class="btn btn-outline-secondary" data-route="projeler"><i class="bi bi-arrow-left me-1"></i> Geri</button>
+          <button class="btn btn-outline-primary" id="btnCopyPath"><i class="bi bi-clipboard me-1"></i> Klasör Yolu Kopyala</button>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-md-7">
+          <div class="card p-4 mb-4">
+            <h5 class="mb-3">Proje Bilgileri</h5>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Proje Adı</label>
+                <input id="dName" class="form-control">
+              </div>
+              
+              <div class="col-md-6">
+                <label class="form-label" id="dLevel1Label">Lokasyon</label>
+                <select id="dL1" class="form-select"></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" id="dLevel2Label">Departman</label>
+                <select id="dL2" class="form-select"></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" id="dLevel3Label">Bölge</label>
+                <select id="dL3" class="form-select"></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" id="dLevel4Label">Etiket</label>
+                <select id="dL4" class="form-select"></select>
+              </div>
+              
+              <div class="col-12">
+                <label class="form-label">Proje Açıklaması</label>
+                <textarea id="dDesc" class="form-control" rows="3"></textarea>
+              </div>
+              
+              <div class="col-md-4">
+                <label class="form-label">Durum</label>
+                <select id="dStatus" class="form-select"></select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Başlangıç Tarihi</label>
+                <input id="dStart" type="date" class="form-control">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Bitiş Tarihi</label>
+                <input id="dEnd" type="date" class="form-control">
+              </div>
+              
+              <div class="col-md-6">
+                <label class="form-label">Tahmini Bütçe</label>
+                <div class="input-group">
+                  <input id="dBudget" inputmode="numeric" class="form-control">
+                  <span class="input-group-text" id="dBudgetCurr">TRY</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Gerçekleşen Bütçe</label>
+                <div class="input-group">
+                  <input id="dActualBudget" inputmode="numeric" class="form-control">
+                  <span class="input-group-text" id="dActualBudgetCurr">TRY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-5">
+          <div class="card p-4 mb-4">
+            <h5 class="mb-3">Dosya Yönetimi</h5>
+            <div class="mb-3">
+              <label class="form-label">Dosya Ekle</label>
+              <input type="file" id="fileUpload" class="form-control" multiple>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Alt Klasör</label>
+              <select id="fileSubfolder" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Açıklama</label>
+              <textarea id="fileDesc" class="form-control" rows="2"></textarea>
+            </div>
+            <button class="btn btn-primary w-100" id="btnUploadFile"><i class="bi bi-upload me-1"></i> Dosya Yükle</button>
+          </div>
+          
+          <div class="card p-4">
+            <h5 class="mb-3">Dosya Listesi</h5>
+            <div id="fileList" class="file-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar Page -->
+    <section id="page-takvim" class="page">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-calendar me-2"></i>Takvim</h2>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="addTodoBtn">
+            <i class="bi bi-plus-circle me-1"></i> Yapılacak Ekle
+          </button>
+        </div>
+      </div>
+      
+      <div class="calendar-container">
+        <div class="calendar-section">
+          <div class="card p-3 mb-3">
+            <div class="cal-head">
+              <button class="btn btn-sm btn-outline-primary" id="prevMonth">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+              <div class="title" id="currentMonth">
+                ${new Date().toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' })}
+              </div>
+              <button class="btn btn-sm btn-outline-primary" id="nextMonth">
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+        </div>
+        
+        <div class="todo-section">
+          <div class="card p-3">
+            <h5 class="mb-3">Yaklaşan Yapılacaklar</h5>
+            <div id="todoList" class="todo-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rehber Page -->
+    <section id="page-rehber" class="page">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-journal me-2"></i>Rehber</h2>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnAddContact">
+            <i class="bi bi-plus-circle me-1"></i> Yeni Kişi
+          </button>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-header">
+          <strong>İletişim Rehberi</strong>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Ad Soyad</th>
+                <th>Telefon</th>
+                <th>E-posta</th>
+                <th>Departman</th>
+                <th>Pozisyon</th>
+                <th class="text-end">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="contactList"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yedekleme Page -->
+    <section id="page-yedekleme" class="page">
+      <h2 class="mb-4"><i class="bi bi-cloud-arrow-down me-2"></i>Yedekleme</h2>
+      
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card p-4 mb-4">
+            <h5 class="mb-3">Otomatik Yedekleme Ayarları</h5>
+            <div class="mb-3">
+              <label class="form-label">Yedekleme Sıklığı</label>
+              <select id="backupFrequency" class="form-select">
+                <option value="never">Yapma</option>
+                <option value="onopen">Dosya Açılınca</option>
+                <option value="hourly">Saatte Bir</option>
+                <option value="daily">Günde Bir</option>
+                <option value="weekly">Haftada Bir</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Son Yedek Sayısı</label>
+              <select id="backupCount" class="form-select">
+                <option value="5">Son 5 Yedek</option>
+                <option value="10" selected>Son 10 Yedek</option>
+                <option value="20">Son 20 Yedek</option>
+                <option value="50">Son 50 Yedek</option>
+              </select>
+            </div>
+            <button class="btn btn-primary w-100" id="btnSaveBackupSettings"><i class="bi bi-check-circle me-1"></i> Ayarları Kaydet</button>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="card p-4 mb-4">
+            <h5 class="mb-3">Manuel Yedekleme</h5>
+            <div class="mb-3">
+              <label class="form-label">Yedekleme Türü</label>
+              <select id="backupType" class="form-select">
+                <option value="full">Tam Yedek</option>
+                <option value="projects">Sadece Projeler</option>
+                <option value="contacts">Sadece Rehber</option>
+                <option value="calendar">Sadece Takvim</option>
+              </select>
+            </div>
+            <button class="btn btn-success w-100 mb-2" id="btnCreateBackup"><i class="bi bi-cloud-arrow-up me-1"></i> Yedek Oluştur</button>
+            <button class="btn btn-outline-primary w-100" id="btnRestoreBackup"><i class="bi bi-cloud-arrow-down me-1"></i> Yedekten Geri Yükle</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-header">
+          <strong>Yedek Geçmişi</strong>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Tarih</th>
+                <th>Tür</th>
+                <th>Boyut</th>
+                <th>Durum</th>
+                <th class="text-end">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="backupHistory"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ayarlar Page - YENİ DÜZEN -->
+    <section id="page-ayarlar" class="page">
+      <div class="settings-centralized">
+        <h2 class="mb-4"><i class="bi bi-gear me-2"></i>Ayarlar</h2>
+        
+        <div class="row">
+          <!-- SİSTEM TANIMLARI (EN ÜST) -->
+          <div class="col-12">
+            <div class="card p-4 mb-4">
+              <h5 class="mb-3">🏗️ Sistem Tanımları</h5>
+              
+              <ul class="nav nav-tabs mb-3" id="settingsTabs">
+                <li class="nav-item">
+                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabCurrency">Para Birimi</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabHierarchy">Hiyerarşi</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabStatus">Proje Durumu</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabUsers">Kullanıcılar</button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabFolders">Alt Klasörler</button>
+                </li>
+              </ul>
+              
+              <div class="tab-content">
+                <!-- Para Birimi Sekmesi -->
+                <div class="tab-pane fade show active" id="tabCurrency">
+                  <div class="mb-3">
+                    <label class="form-label">Para Birimleri</label>
+                    <div id="currencyList">
+                      <table class="table table-striped definition-table">
+                        <thead>
+                          <tr>
+                            <th>Para Birimi</th>
+                            <th>Kod</th>
+                            <th>Kur</th>
+                            <th class="text-end">İşlem</th>
+                          </tr>
+                        </thead>
+                        <tbody id="currencyTableBody"></tbody>
+                      </table>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary mt-2" id="btnAddCurrency">
+                      <i class="bi bi-plus"></i> Para Birimi Ekle
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Hiyerarşi Sekmesi -->
+                <div class="tab-pane fade" id="tabHierarchy">
+                  <div class="mb-3">
+                    <label class="form-label">Hiyerarşi Seviyeleri</label>
+                    <div class="row mb-3">
+                      <div class="col-md-3">
+                        <label class="form-label">Seviye 1 Etiketi</label>
+                        <input type="text" class="form-control" id="hierarchyLabel1" value="Seviye 1">
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label">Seviye 2 Etiketi</label>
+                        <input type="text" class="form-control" id="hierarchyLabel2" value="Seviye 2">
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label">Seviye 3 Etiketi</label>
+                        <input type="text" class="form-control" id="hierarchyLabel3" value="Seviye 3">
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label">Seviye 4 Etiketi</label>
+                        <input type="text" class="form-control" id="hierarchyLabel4" value="Seviye 4">
+                      </div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-success mb-3" onclick="saveHierarchyLabels()">
+                      <i class="bi bi-check"></i> Etiketleri Kaydet
+                    </button>
+                    <div id="hierarchyList">
+                      <div class="row">
+                        <div class="col-md-3">
+                          <h6 id="level1Title">Seviye 1</h6>
+                          <div id="level1List" class="mb-3"></div>
+                          <button class="btn btn-sm btn-outline-primary w-100" onclick="showAddHierarchyModal(1)">Ekle</button>
+                        </div>
+                        <div class="col-md-3">
+                          <h6 id="level2Title">Seviye 2</h6>
+                          <div id="level2List" class="mb-3"></div>
+                          <button class="btn btn-sm btn-outline-primary w-100" onclick="showAddHierarchyModal(2)">Ekle</button>
+                        </div>
+                        <div class="col-md-3">
+                          <h6 id="level3Title">Seviye 3</h6>
+                          <div id="level3List" class="mb-3"></div>
+                          <button class="btn btn-sm btn-outline-primary w-100" onclick="showAddHierarchyModal(3)">Ekle</button>
+                        </div>
+                        <div class="col-md-3">
+                          <h6 id="level4Title">Seviye 4</h6>
+                          <div id="level4List" class="mb-3"></div>
+                          <button class="btn btn-sm btn-outline-primary w-100" onclick="showAddHierarchyModal(4)">Ekle</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Proje Durumu Sekmesi -->
+                <div class="tab-pane fade" id="tabStatus">
+                  <div class="mb-3">
+                    <label class="form-label">Proje Durumları</label>
+                    <div id="statusList">
+                      <table class="table table-striped definition-table">
+                        <thead>
+                          <tr>
+                            <th>Durum</th>
+                            <th>Renk</th>
+                            <th>Proje Açılış</th>
+                            <th>Proje Kapanış</th>
+                            <th class="text-end">İşlem</th>
+                          </tr>
+                        </thead>
+                        <tbody id="statusTableBody"></tbody>
+                      </table>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary mt-2" id="btnAddStatus">
+                      <i class="bi bi-plus"></i> Durum Ekle
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Kullanıcılar Sekmesi -->
+                <div class="tab-pane fade" id="tabUsers">
+                  <div class="mb-3">
+                    <label class="form-label">Kullanıcılar</label>
+                    <div id="userList">
+                      <table class="table table-striped definition-table">
+                        <thead>
+                          <tr>
+                            <th>Kullanıcı Adı</th>
+                            <th>Ad Soyad</th>
+                            <th>Yetki</th>
+                            <th class="text-end">İşlem</th>
+                          </tr>
+                        </thead>
+                        <tbody id="userTableBody"></tbody>
+                      </table>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary mt-2" id="btnAddUser">
+                      <i class="bi bi-plus"></i> Kullanıcı Ekle
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Alt Klasörler Sekmesi -->
+                <div class="tab-pane fade" id="tabFolders">
+                  <div class="mb-3">
+                    <label class="form-label">Alt Klasörler</label>
+                    <div id="folderList">
+                      <table class="table table-striped definition-table">
+                        <thead>
+                          <tr>
+                            <th>Sıra</th>
+                            <th>Klasör Adı</th>
+                            <th>Açıklama</th>
+                            <th class="text-end">İşlem</th>
+                          </tr>
+                        </thead>
+                        <tbody id="folderTableBody"></tbody>
+                      </table>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary mt-2" id="btnAddFolder">
+                      <i class="bi bi-plus"></i> Klasör Ekle
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <button class="btn btn-success w-100 mt-3" id="btnSaveDefinitions">
+                <i class="bi bi-check-circle me-1"></i> Tüm Tanımları Kaydet
+              </button>
+            </div>
+          </div>
+
+          <!-- TEMA VE GÖRÜNÜM -->
+          <div class="col-md-6">
+            <div class="card p-4 mb-4">
+              <h5 class="mb-3">🎨 Tema ve Görünüm</h5>
+              <div class="mb-3">
+                <label class="form-label">Tema</label>
+                <select id="themeSelect" class="form-select">
+                  <option value="light">Açık Tema</option>
+                  <option value="dark">Koyu Tema</option>
+                </select>
+              </div>
+              
+              <button class="btn btn-primary w-100" id="btnSaveTheme">
+                <i class="bi bi-palette me-1"></i> Tema Ayarlarını Kaydet
+              </button>
+            </div>
+          </div>
+          
+          <!-- GÜVENLİK AYARLARI -->
+          <div class="col-md-6">
+            <div class="card p-4 mb-4">
+              <h5 class="mb-3">🔒 Güvenlik Ayarları</h5>
+              <div class="mb-3">
+                <label class="form-label">Otomatik Kilitleme</label>
+                <select id="autoLock" class="form-select">
+                  <option value="0">Kapalı</option>
+                  <option value="5">5 Dakika</option>
+                  <option value="10">10 Dakika</option>
+                  <option value="15">15 Dakika</option>
+                  <option value="30">30 Dakika</option>
+                  <option value="60">1 Saat</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">PIN Değiştir</label>
+                <input type="password" id="newPin" class="form-control" placeholder="Yeni PIN (max 12 karakter)" maxlength="12">
+              </div>
+              <button class="btn btn-warning w-100" id="btnSaveSecurity">
+                <i class="bi bi-shield-lock me-1"></i> Güvenlik Ayarlarını Kaydet
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALLAR -->
+  <!-- Para Birimi Ekle Modal -->
+  <div class="modal fade" id="currencyModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Para Birimi Ekle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Para Birimi Adı</label>
+            <input type="text" class="form-control" id="currencyName" placeholder="Ör: Türk Lirası">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Para Birimi Kodu</label>
+            <input type="text" class="form-control" id="currencyCode" placeholder="Ör: TRY" maxlength="3">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Kur Değeri</label>
+            <input type="number" class="form-control" id="currencyRate" placeholder="Ör: 1.0" step="0.0001" value="1.0">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+          <button type="button" class="btn btn-primary" id="btnSaveCurrency">Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hiyerarşi Ekle Modal -->
+  <div class="modal fade" id="hierarchyModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="hierarchyModalTitle">Hiyerarşi Ekle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Seviye</label>
+            <select class="form-select" id="hierarchyLevel" disabled>
+              <option value="1">Seviye 1</option>
+              <option value="2">Seviye 2</option>
+              <option value="3">Seviye 3</option>
+              <option value="4">Seviye 4</option>
+            </select>
+          </div>
+          <div class="mb-3" id="parentSelection" style="display: none;">
+            <label class="form-label" id="parentLabel">Üst Seviye</label>
+            <select class="form-select" id="parentId"></select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">İsim</label>
+            <input type="text" class="form-control" id="hierarchyName" placeholder="Seviye ismi">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+          <button type="button" class="btn btn-primary" id="btnSaveHierarchy">Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proje Durumu Ekle Modal -->
+  <div class="modal fade" id="statusModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Proje Durumu Ekle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Durum Adı</label>
+            <input type="text" class="form-control" id="statusName" placeholder="Ör: Devam Ediyor">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Renk</label>
+            <input type="color" class="form-control form-control-color" id="statusColor" value="#4361ee">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Arkaplan Resmi (Opsiyonel)</label>
+            <input type="file" class="form-control" id="statusBackground" accept="image/*">
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="defaultType" id="defaultStart" value="start">
+                <label class="form-check-label" for="defaultStart">
+                  Proje Açılış
+                </label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="defaultType" id="defaultEnd" value="end">
+                <label class="form-check-label" for="defaultEnd">
+                  Proje Kapanış
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="radio" name="defaultType" id="defaultNone" value="none" checked>
+            <label class="form-check-label" for="defaultNone">
+              Varsayılan Değil
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+          <button type="button" class="btn btn-primary" id="btnSaveStatus">Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kullanıcı Ekle Modal -->
+  <div class="modal fade" id="userModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Kullanıcı Ekle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Kullanıcı Adı</label>
+            <input type="text" class="form-control" id="userUsername" placeholder="Ör: ahmet.yilmaz">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Şifre</label>
+            <input type="password" class="form-control" id="userPassword" placeholder="Şifre">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Ad Soyad</label>
+            <input type="text" class="form-control" id="userFullName" placeholder="Ör: Ahmet Yılmaz">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Yetki</label>
+            <select class="form-select" id="userRole">
+              <option value="user">Kullanıcı</option>
+              <option value="admin">Yönetici</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+          <button type="button" class="btn btn-primary" id="btnSaveUser">Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Klasör Ekle Modal -->
+  <div class="modal fade" id="folderModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Alt Klasör Ekle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Sıra Numarası</label>
+            <input type="number" class="form-control" id="folderOrder" placeholder="Ör: 1" min="1">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Klasör İsmi</label>
+            <input type="text" class="form-control" id="folderName" placeholder="Ör: 01_Dokümanlar">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Klasör Açıklaması</label>
+            <textarea class="form-control" id="folderDescription" placeholder="Ör: Proje dokümanları ve evraklar" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+          <button type="button" class="btn btn-primary" id="btnSaveFolder">Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./app.js"></script>
+  <script src="./enhanced-features.js"></script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+:root{
+  --bg:#0b0f16; --card:#0f1520; --muted:#121a2a; --border:#233245;
+  --text:#eaf2ff; --sub:#9fb3cc; --primary:#4f8cff; --thead:#172136;
+  --accent:#7c3aed; --ok:#10b981; --warn:#f59e0b; --danger:#ef4444;
+}
+:root.theme-light{
+  --bg:#f6f8fc; --card:#ffffff; --muted:#eef3f9; --border:#d8e1ee;
+  --text:#0b1220; --sub:#4b5f78; --primary:#2563eb; --thead:#eaf0fa;
+  --accent:#7c3aed; --ok:#059669; --warn:#d97706; --danger:#dc2626;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;letter-spacing:.1px}
+a{color:var(--primary)}
+small,.text-secondary{color:var(--sub)!important}
+.sidebar{position:fixed;inset:0 auto 0 0;width:260px;background:var(--card);border-right:1px solid var(--border);padding:18px;overflow:auto}
+.main{margin-left:260px;padding:24px;min-height:100vh}
+@media (max-width: 992px){ .sidebar{width:88px} .main{margin-left:88px} .nav-text{display:none} .logo-wrap{display:none} }
+.sidebar .nav-link{color:var(--sub);border-radius:12px;padding:.7rem .9rem;display:flex;gap:.6rem;align-items:center;transition:all .15s}
+.sidebar .nav-link:hover{background:var(--primary);color:#fff;transform:translateY(-1px)}
+.sidebar .nav-link.active{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;color:var(--text);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.card-header{background:linear-gradient(135deg,rgba(79,140,255,.25),rgba(124,58,237,.25));border-bottom:1px solid var(--border);border-radius:16px 16px 0 0!important;color:var(--text)}
+.table{color:var(--text)}
+.table td,.table th{border-color:var(--border)!important;vertical-align:middle;background:transparent}
+.table thead th{background:var(--thead)!important;color:var(--text)}
+.table .filter-row input{background:var(--muted);border:1px solid var(--border);color:var(--text);height:36px;font-size:.92rem;border-radius:10px}
+.form-control,.form-select{background:var(--muted);border:1px solid var(--border);color:var(--text);border-radius:12px}
+.form-control::placeholder{color:var(--sub)}
+.form-control:focus,.form-select:focus{border-color:var(--primary);box-shadow:0 0 0 .25rem rgba(79,140,255,.25)}
+.badge{color:#fff}
+.btn{border-radius:12px}
+.btn-primary{background:var(--primary);border:0}
+.btn-outline-primary{color:var(--primary);border:2px solid var(--primary);background:transparent}
+.btn-outline-primary:hover{background:var(--primary);color:#fff}
+.page{display:none} .page.active{display:block}
+.alert-info{background:rgba(79,140,255,.12);border:1px solid rgba(79,140,255,.3);color:var(--text)}
+.hidden{display:none!important}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:.15rem .35rem;background:var(--muted);border:1px solid var(--border);border-radius:8px}
+.narrow{max-width:900px;margin:0 auto}
+.detail-grid{display:grid;grid-template-columns: 1fr 1fr;gap:18px}
+@media (max-width: 1200px){ .detail-grid{grid-template-columns:1fr} }
+.logo-wrap{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px}
+.logo-img{max-width:100%;border-radius:12px;border:1px solid var(--border);background:var(--muted);display:block}
+.user-pill{font-size:.85rem;background:var(--muted);border:1px solid var(--border);padding:.35rem .6rem;border-radius:10px}
+/* Calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-head .title{font-weight:700}
+.cal-grid{display:grid;grid-template-columns: repeat(7,1fr);gap:6px}
+.cal-cell{border:1px solid var(--border);border-radius:12px;min-height:90px;position:relative;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.05))}
+@media (max-width: 900px){ .cal-cell{min-height:68px} }
+.cal-cell .num{position:absolute;top:6px;left:8px;font-weight:700;color:var(--sub);font-size:.9rem}
+.cal-cell.has .num{color:#fff}
+.cal-cell.has{background:linear-gradient(180deg,rgba(79,140,255,.35),rgba(124,58,237,.25));border-color:rgba(79,140,255,.5)}
+.cal-cell:hover{outline:2px solid rgba(79,140,255,.4)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);position:absolute;right:8px;bottom:8px}
+.selected{outline:2px solid var(--primary)}
+/* KPI */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi .card{padding:14px}
+.kpi .val{font-size:1.6rem;font-weight:800}
+.kpi .lbl{color:var(--sub);font-size:.9rem}
+@media (max-width: 1200px){ .kpi{grid-template-columns:repeat(2,1fr)} }
+@media (max-width: 700px){ .kpi{grid-template-columns:1fr} }
+/* Progress */
+.progress{background:rgba(255,255,255,.08);height:8px;border-radius:8px}
+.progress-bar{background:linear-gradient(90deg,var(--ok),var(--primary));}
+
+/* File Items */
+.file-item {
+  transition: all 0.2s ease;
+}
+.file-item:hover {
+  background-color: rgba(67, 97, 238, 0.05);
+}
+.file-link {
+  text-decoration: none;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+.file-link:hover {
+  text-decoration: underline;
+}
+
+/* Todo Cards */
+.todo-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+.todo-card {
+  background: var(--bg-card);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+/* Rehber tablosu için responsive düzenlemeler */
+@media (max-width: 768px) {
+  .table-responsive {
+    font-size: 0.8rem;
+  }
+  .btn-group .btn {
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+/* Tema geçiş animasyonları */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Form elemanları için tema desteği */
+.form-control, .form-select {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Project name column styling */
+.project-name-column {
+  min-width: 250px;
+  max-width: 350px;
+}
+
+/* Calendar improvements */
+.calendar-day-header {
+  font-weight: bold;
+  color: var(--primary-color);
+  background: rgba(67, 97, 238, 0.1);
+}
+
+.week-number {
+  color: white;
+  background: #dc3545;
+  font-weight: bold;
+}
+
+/* Settings improvements */
+#folderStructureContainer {
+  margin-top: 1rem;
+}
+
+/* Project ID copy styling */
+.project-id-copy {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.project-id-copy:hover {
+  background-color: rgba(67, 97, 238, 0.1);
+  transform: scale(1.05);
+}
+
+/* Koyu tema kontrast iyileştirmeleri */
+[data-theme="dark"] body {
+  color: #f8f9fa;
+}
+
+[data-theme="dark"] .card {
+  color: #f8f9fa;
+}
+
+[data-theme="dark"] .table {
+  color: #f8f9fa;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  color: #f8f9fa;
+  background-color: #2d3748;
+  border-color: #4a5568;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+  color: #a0aec0;
+}
+
+[data-theme="dark"] .text-secondary {
+  color: #adb5bd !important;
+}
+
+[data-theme="dark"] .text-muted {
+  color: #9ca3af !important;
+}
+
+[data-theme="dark"] .settings-card .card-text {
+  color: #f8f9fa !important;
+}
+
+/* Dashboard improvements */
+.kpi-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  color: var(--text-dark);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--primary-color);
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.kpi-icon {
+  font-size: 2.5rem;
+  margin-right: 1rem;
+  color: var(--primary-color);
+}
+
+.kpi-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kpi-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* Gantt Chart */
+.gantt-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.gantt-chart {
+  min-width: 800px;
+  margin-top: 1rem;
+}
+
+.gantt-row {
+  display: flex;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.gantt-label {
+  width: 200px;
+  padding: 8px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.gantt-bar-container {
+  flex: 1;
+  height: 30px;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gantt-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: 4px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.gantt-bar:hover {
+  opacity: 0.8;
+}
+
+.gantt-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--success-color), #4cc9f0);
+  border-radius: 4px;
+}
+
+.gantt-milestone {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background-color: var(--warning-color);
+}
+
+/* Takvim stilleri */
+.calendar-container {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+}
+
+.calendar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calendar-row {
+  display: grid;
+  grid-template-columns: 60px repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendar-cell {
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.week-header, .day-header {
+  background: var(--primary-color);
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.week-number {
+  background: var(--accent-color);
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.day-cell {
+  min-height: 80px;
+  background: var(--bg-card);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.day-cell:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.day-number {
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 1.1em;
+  color: var(--heading-color);
+}
+
+.day-cell:hover .day-number {
+  color: white;
+}
+
+.day-todos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.calendar-todo {
+  font-size: 0.7rem;
+  padding: 2px 4px;
+  border-radius: 2px;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-todo.low { background: var(--success-color); }
+.calendar-todo.medium { background: var(--warning-color); }
+.calendar-todo.high { background: var(--danger-color); }
+
+.has-todos { border: 2px solid var(--primary-color); }
+
+/* Todo stilleri */
+.todo-item { transition: all 0.3s ease; }
+.todo-item:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.border-low { border-left: 4px solid var(--success-color); }
+.border-medium { border-left: 4px solid var(--warning-color); }
+.border-high { border-left: 4px solid var(--danger-color); }
+
+/* Risk Matrix stilleri */
+.risk-low { background-color: #d4edda; color: #155724; }
+.risk-medium { background-color: #fff3cd; color: #856404; }
+.risk-high { background-color: #f8d7da; color: #721c24; }
+.risk-cell:hover { transform: scale(1.1); z-index: 1; }
+
+/* Modern tablo stilleri */
+.definition-table {
+  background: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.definition-table th {
+  background: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  padding: 12px 8px;
+}
+
+.definition-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.definition-table tr:hover {
+  background: rgba(67, 97, 238, 0.05);
+}
+
+/* Responsive tasarım iyileştirmeleri */
+@media (max-width: 768px) {
+  .calendar-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .calendar-row {
+    grid-template-columns: 40px repeat(7, 1fr);
+    font-size: 0.8rem;
+  }
+  
+  .kpi-modern {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+  
+  .kpi-card {
+    padding: 1rem;
+  }
+  
+  .kpi-icon {
+    font-size: 2rem;
+    margin-right: 0.5rem;
+  }
+  
+  .kpi-value {
+    font-size: 1.4rem;
+  }
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page.active {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.card {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Scrollbar stilleri */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-color);
+}
